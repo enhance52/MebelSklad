@@ -15,7 +15,7 @@ class MebelSkladApp(QWidget):
     def __init__(self):
         super().__init__()
         create_db()
-        self.setWindowTitle("ИС «МебельСклад» — Учёт мебели на складе")
+        self.setWindowTitle("Учёт мебели на складе")
         self.resize(560, 440)
         self.init_ui()
 

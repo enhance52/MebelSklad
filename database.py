@@ -1,10 +1,12 @@
 import sqlite3
 from datetime import datetime
 
+
 def connect():
     db = sqlite3.connect("warehouse.db")
     db.execute("PRAGMA foreign_keys = ON;")
     return db
+
 
 def create_db():
     db = connect()
@@ -12,30 +14,30 @@ def create_db():
 
     c.execute("""
         CREATE TABLE IF NOT EXISTS catalog (
-            art TEXT PRIMARY KEY,                       
-            name TEXT NOT NULL,                         
-            price REAL NOT NULL,                        
-            total INTEGER NOT NULL,                     
-            reserved INTEGER DEFAULT 0                  
-        ); 
-    """)
-
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS arrivals (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,        
-            art TEXT NOT NULL,                           
-            quantity INTEGER NOT NULL,                   
-            arrival_date TEXT NOT NULL,                  
-            FOREIGN KEY (art) REFERENCES catalog(art)    
+            art TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            price REAL NOT NULL,
+            total INTEGER NOT NULL,
+            reserved INTEGER DEFAULT 0
         );
     """)
 
     c.execute("""
-        CREATE TABLE IF NOT EXISTS storage (            
-            cell_id TEXT PRIMARY KEY,                   
-            zone TEXT NOT NULL,                         
-            row_num INTEGER NOT NULL,                  
-            capacity INTEGER NOT NULL,          
+        CREATE TABLE IF NOT EXISTS arrivals (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            art TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            arrival_date TEXT NOT NULL,
+            FOREIGN KEY (art) REFERENCES catalog(art)
+        );
+    """)
+
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS storage (
+            cell_id TEXT PRIMARY KEY,
+            zone TEXT NOT NULL,
+            row_num INTEGER NOT NULL,
+            capacity INTEGER NOT NULL,
             art TEXT,
             FOREIGN KEY (art) REFERENCES catalog(art)
         );
@@ -85,4 +87,3 @@ def create_db():
 if __name__ == "__main__":
     create_db()
     print("База данных warehouse.db успешно создана и заполнена!")
-

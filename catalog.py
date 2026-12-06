@@ -1,6 +1,7 @@
 from datetime import datetime
 from database import connect
 
+
 def add_item(art, name, price, quantity):
     if not art or not name:
         raise ValueError("Артикул и наименование не могут быть пустыми!")

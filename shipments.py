@@ -1,14 +1,16 @@
 from datetime import datetime
 from database import connect
 
+
 def get_active_orders():
-    """Возвращает список всех заказов со статусом 'Зарезервирован'."""
+
     db = connect()
     c = db.cursor()
     c.execute("SELECT id, client, art, quantity FROM orders WHERE status = 'Зарезервирован'")
     rows = c.fetchall()
     db.close()
     return rows
+
 
 def process_shipment(order_id):
     db = connect()

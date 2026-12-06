@@ -1,7 +1,9 @@
 from database import connect
 
+
 class InsufficientStockError(Exception):
     pass
+
 
 def create_order(client, art, quantity):
     if not client or quantity <= 0:
